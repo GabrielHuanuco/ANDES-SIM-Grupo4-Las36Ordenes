@@ -1,0 +1,30 @@
+{
+  "name": "AndesSim.Ordenes36.Editor",
+  "rootNamespace": "AndesSim.Ordenes36.EditorTools",
+  "references": [
+    "AndesSim.Ordenes36",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime",
+    "VuforiaScripts",
+    "VuforiaEditorScripts"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.ptc.vuforia.engine",
+      "expression": "",
+      "define": "VUFORIA_ENGINE"
+    }
+  ],
+  "noEngineReferences": false
+}

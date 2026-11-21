@@ -1,0 +1,26 @@
+{
+  "name": "AndesSim.Ordenes36",
+  "rootNamespace": "AndesSim.Ordenes36",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime",
+    "VuforiaScripts"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.ptc.vuforia.engine",
+      "expression": "",
+      "define": "VUFORIA_ENGINE"
+    }
+  ],
+  "noEngineReferences": false
+}

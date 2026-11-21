@@ -7,8 +7,8 @@ namespace AndesSim.Ordenes36
     public enum SimMode { Ataque, Defensa }
 
     /// <summary>
-    /// Contrato mínimo común a los 11 escenarios de ANDES-SIM + gestión del ciclo
-    /// interactivo: 1. ATAQUE (Revivir) -> 2. ANÁLISIS (Vulnerabilidades) -> 3. DEFENSA (Contramedidas).
+    /// Contrato mínimo común a los 11 escenarios de ANDES-SIM + estado completo del Escenario 4:
+    /// 1. ATAQUE (Revivir 2016) -> 2. ANÁLISIS (Auditoría MT103 + Typo) -> 3. DEFENSA (Contramedidas).
     /// </summary>
     public class GameManager : MonoBehaviour
     {
@@ -30,16 +30,40 @@ namespace AndesSim.Ordenes36
         public event Action<string> OnEvidenceRegistered;
         public event Action<string> OnDefenseApplied;
         public event Action<SimPhase> OnPhaseChanged;
+        public event Action<string> OnActiveOrderChanged;
+        public event Action<string, PlayerClassification, bool> OnOrderClassified;
+        public event Action OnTypoSolved;
+        public event Action<bool> OnPinChanged;
         public event Action OnStateChanged;
         public event Action OnScenarioEnded;
 
         readonly HashSet<string> _evidencias = new HashSet<string>();
         readonly HashSet<string> _vulnerabilidadesAnalizadas = new HashSet<string>();
         readonly HashSet<string> _defensas = new HashSet<string>();
+        readonly Dictionary<string, PlayerClassification> _clasificaciones = new Dictionary<string, PlayerClassification>();
+        readonly HashSet<string> _clasificacionesCorrectas = new HashSet<string>();
+
+        public string ActiveOrderId { get; private set; } = "ORD-01";
+        public bool IsArPinned { get; private set; }
+        public bool TypoFandationSolved { get; private set; }
+        public bool IsSimulatorWithoutCamera { get; set; }
 
         public IReadOnlyCollection<string> Evidencias => _evidencias;
         public IReadOnlyCollection<string> VulnerabilidadesAnalizadas => _vulnerabilidadesAnalizadas;
         public IReadOnlyCollection<string> Defensas => _defensas;
+        public int ScannedMarkerOrdersCount
+        {
+            get
+            {
+                int count = 0;
+                if (data == null) return 0;
+                foreach (var o in data.ordenes)
+                    if (o != null && o.tieneMarcadorFisico && _evidencias.Contains(o.id)) count++;
+                return count;
+            }
+        }
+        public int ClassifiedOrdersCount => _clasificaciones.Count;
+        public int CorrectClassificationsCount => _clasificacionesCorrectas.Count;
 
         void Awake()
         {
@@ -55,20 +79,108 @@ namespace AndesSim.Ordenes36
         public void SetPhase(SimPhase nuevaFase)
         {
             phase = nuevaFase;
-            mode = (nuevaFase == SimPhase.Defensa && _defensas.Count > 0) ? SimMode.Defensa : SimMode.Ataque;
+            if (nuevaFase == SimPhase.Defensa && _defensas.Count == 0)
+            {
+                // Activa el primer control o mantiene modo Defensa listo para aplicar contramedidas
+                mode = SimMode.Defensa;
+            }
+            else
+            {
+                mode = (nuevaFase == SimPhase.Defensa && _defensas.Count > 0) ? SimMode.Defensa : SimMode.Ataque;
+            }
+
             Debug.Log($"[GameManager] Fase cambiada a: {phase} (Modo: {mode})");
             OnPhaseChanged?.Invoke(phase);
             OnStateChanged?.Invoke();
         }
 
+        public void SetMode(SimMode nuevoModo)
+        {
+            mode = nuevoModo;
+            if (nuevoModo == SimMode.Defensa)
+            {
+                phase = SimPhase.Defensa;
+                if (_defensas.Count == 0)
+                {
+                    ApplyDefense(DEF_LIMITES);
+                    ApplyDefense(DEF_DOBLE_FIRMA);
+                    ApplyDefense(DEF_LISTA_BLANCA);
+                    return;
+                }
+            }
+            else if (phase == SimPhase.Defensa)
+            {
+                phase = SimPhase.Ataque;
+            }
+
+            OnPhaseChanged?.Invoke(phase);
+            OnStateChanged?.Invoke();
+        }
+
+        public void SetActiveOrder(string orderId)
+        {
+            if (string.IsNullOrEmpty(orderId) || ActiveOrderId == orderId) return;
+            ActiveOrderId = orderId;
+            OnActiveOrderChanged?.Invoke(orderId);
+            OnStateChanged?.Invoke();
+        }
+
+        public void SetArPinned(bool pinned)
+        {
+            if (IsArPinned == pinned) return;
+            IsArPinned = pinned;
+            OnPinChanged?.Invoke(pinned);
+            OnStateChanged?.Invoke();
+        }
+
+        public void TogglePinAR() => SetArPinned(!IsArPinned);
+
         /// <summary>Al encontrar una pista (escanear una orden o auditar una vulnerabilidad).</summary>
         public void RegisterEvidence(string id)
         {
             if (string.IsNullOrEmpty(id)) return;
-            bool nueva = _evidencias.Add(id);
-            Debug.Log($"[GameManager] Evidencia {(nueva ? "nueva" : "repetida")}: {id} ({_evidencias.Count} registradas)");
+            _evidencias.Add(id);
+            if (id.StartsWith("ORD-"))
+                ActiveOrderId = id;
+
             OnEvidenceRegistered?.Invoke(id);
             OnStateChanged?.Invoke();
+        }
+
+        /// <summary>Registra la clasificación realizada por el jugador para una orden escaneada (RF-02).</summary>
+        public bool ClassifyOrder(string orderId, PlayerClassification guess)
+        {
+            var o = GetOrder(orderId);
+            if (o == null) return false;
+
+            RegisterEvidence(orderId);
+            _clasificaciones[orderId] = guess;
+            bool ok = (guess == o.ClasificacionEsperada());
+            if (ok) _clasificacionesCorrectas.Add(orderId);
+            else _clasificacionesCorrectas.Remove(orderId);
+
+            OnOrderClassified?.Invoke(orderId, guess, ok);
+            OnStateChanged?.Invoke();
+            return ok;
+        }
+
+        public PlayerClassification GetPlayerClassification(string orderId)
+        {
+            return _clasificaciones.TryGetValue(orderId ?? string.Empty, out var c)
+                ? c
+                : PlayerClassification.SinClasificar;
+        }
+
+        /// <summary>Marca como resuelta la detección forense de «SHALIKA FANDATION» (RF-03).</summary>
+        public void SolveFandationTypo()
+        {
+            if (!TypoFandationSolved)
+            {
+                TypoFandationSolved = true;
+                RegisterEvidence("TYPO_SHALIKA_FANDATION");
+                OnTypoSolved?.Invoke();
+                OnStateChanged?.Invoke();
+            }
         }
 
         /// <summary>Marca o desmarca una vulnerabilidad técnica auditada en la fase de Análisis.</summary>
@@ -80,7 +192,6 @@ namespace AndesSim.Ordenes36
             else
                 RegisterEvidence(vulnId);
 
-            Debug.Log($"[GameManager] Vulnerabilidad auditada: {vulnId} (Total: {_vulnerabilidadesAnalizadas.Count}/3)");
             OnStateChanged?.Invoke();
         }
 
@@ -92,7 +203,7 @@ namespace AndesSim.Ordenes36
             if (string.IsNullOrEmpty(id)) return;
             _defensas.Add(id);
             mode = SimMode.Defensa;
-            Debug.Log($"[GameManager] Defensa aplicada: {id} ({_defensas.Count} activas)");
+            phase = SimPhase.Defensa;
             OnDefenseApplied?.Invoke(id);
             OnStateChanged?.Invoke();
         }
@@ -104,8 +215,8 @@ namespace AndesSim.Ordenes36
             if (_defensas.Contains(id))
             {
                 _defensas.Remove(id);
-                if (_defensas.Count == 0) mode = SimMode.Ataque;
-                Debug.Log($"[GameManager] Defensa desactivada: {id}");
+                if (_defensas.Count == 0 && phase != SimPhase.Defensa)
+                    mode = SimMode.Ataque;
                 OnStateChanged?.Invoke();
             }
             else
@@ -119,44 +230,30 @@ namespace AndesSim.Ordenes36
         /// <summary>Evalúa qué estado tendría la orden según el modo y los controles de defensa activos.</summary>
         public OrderStatus EvaluateOrderStatus(OrderData o, out string motivoTecnico)
         {
-            if (o == null) { motivoTecnico = ""; return OrderStatus.Pagada; }
-
-            // Si estamos en modo Defensa y hay al menos un control activo, evaluamos reglas técnicas
-            if (mode == SimMode.Defensa && _defensas.Count > 0)
-            {
-                var motivos = new List<string>();
-
-                if (_defensas.Contains(DEF_LIMITES))
-                {
-                    double max = data != null ? data.limiteMontoMaximoUSD : 5000000;
-                    if (o.montoUSD > max)
-                        motivos.Add($"Monto ({o.MontoFormateado}) supera límite automático (US$ 5M)");
-                    if (o.hora24 < 8 || o.hora24 >= 18)
-                        motivos.Add($"Emitida fuera de ventana operativa ({o.fechaHora})");
-                }
-
-                if (_defensas.Contains(DEF_DOBLE_FIRMA) && !o.tieneDobleFirma)
-                {
-                    motivos.Add("Sin firma de Autorizador 2 (principio Maker-Checker / 4 ojos)");
-                }
-
-                if (_defensas.Contains(DEF_LISTA_BLANCA) && (!o.beneficiarioEnListaBlanca || o.tieneTypo))
-                {
-                    motivos.Add($"Beneficiario '{o.beneficiario}' no figura en lista blanca KYC/AML");
-                }
-
-                if (motivos.Count > 0)
-                {
-                    motivoTecnico = "RETENIDA POR REGLAS:\n• " + string.Join("\n• ", motivos);
-                    return OrderStatus.Retenida;
-                }
-            }
-
-            motivoTecnico = o.notaEstado;
-            return o.estadoReal;
+            return RuleEngine.EvaluateOrder(o, data, mode, _defensas, out motivoTecnico);
         }
 
-        /// <summary>Muestra el resultado del modo actual.</summary>
+        public RuleEngine.BatchSummary GetBatchSummary()
+        {
+            return RuleEngine.EvaluateBatch(data, mode, _defensas);
+        }
+
+        public void ResetSimulation()
+        {
+            _evidencias.Clear();
+            _vulnerabilidadesAnalizadas.Clear();
+            _defensas.Clear();
+            _clasificaciones.Clear();
+            _clasificacionesCorrectas.Clear();
+            TypoFandationSolved = false;
+            ActiveOrderId = "ORD-01";
+            mode = SimMode.Ataque;
+            phase = SimPhase.Ataque;
+            OnPhaseChanged?.Invoke(phase);
+            OnStateChanged?.Invoke();
+        }
+
+        /// <summary>Muestra el resultado del modo actual (contrato mínimo ANDES-SIM).</summary>
         public void EndScenario()
         {
             Debug.Log($"[GameManager] Fin del escenario en modo {mode}. Evidencias: {_evidencias.Count}, defensas: {_defensas.Count}");

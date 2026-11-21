@@ -34,16 +34,1044 @@ MonoBehaviour:
     beneficiario: R. VILLANUEVA
     beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
     cuentaBeneficiario: 1180-0042-7731
-    destino: "Agencia Las Palmeras \xB7 Calle Jupiter"
-    pais: Makati, Manila (Filipinas)
+    destino: "Banco Pac\xEDfico Insular \xB7 Ag. Las Palmeras"
+    pais: Makati, Manila
     beneficiarioEnListaBlanca: 0
     tieneDobleFirma: 0
     tieneTypo: 0
+    tieneMarcadorFisico: 1
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: 
     estadoReal: 1
-    notaEstado: "ATAQUE 2016: Liberada y pagada en Manila.\nSin doble firma ni l\xEDmite
-      nocturno."
+    notaEstado: "ATAQUE 2016: Liberada y pagada en Manila (US$ 30M).\nSin doble firma
+      ni l\xEDmite nocturno."
     explicacionAtaque: 
-    vulnerabilidad1: 
-    vulnerabilidad2: 
-    vulnerabilidad3: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
     explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-02
+    numero: 2
+    referenciaSwift: BAND160204002
+    fechaHora: "04 feb 2016 \xB7 21:14"
+    hora24: 21
+    montoUSD: 25000000
+    beneficiario: M. SANTOS
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0042-8104
+    destino: "Banco Pac\xEDfico Insular \xB7 Ag. Las Palmeras"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 1
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: 
+    estadoReal: 1
+    notaEstado: 'ATAQUE 2016: Pagada en Manila (US$ 25M).
+
+      Cuenta dormida abierta
+      9 meses antes.'
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-03
+    numero: 3
+    referenciaSwift: BAND160204003
+    fechaHora: "04 feb 2016 \xB7 21:31"
+    hora24: 21
+    montoUSD: 14000000
+    beneficiario: K. DELGADO
+    beneficiarioRealEsperado: CONSORCIO INFRAESTRUCTURA SUR
+    cuentaBeneficiario: 1180-0042-9021
+    destino: "Banco Pac\xEDfico Insular \xB7 Ag. Las Palmeras"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 1
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: 
+    estadoReal: 1
+    notaEstado: "ATAQUE 2016: Pagada en Manila (US$ 14M).\nReenviada corregida sin
+      validaci\xF3n KYC."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-04
+    numero: 4
+    referenciaSwift: BAND160204004
+    fechaHora: "04 feb 2016 \xB7 21:49"
+    hora24: 21
+    montoUSD: 12000000
+    beneficiario: A. QUISPE
+    beneficiarioRealEsperado: CONSORCIO INFRAESTRUCTURA SUR
+    cuentaBeneficiario: 1180-0042-9455
+    destino: "Banco Pac\xEDfico Insular \xB7 Ag. Las Palmeras"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 1
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: 
+    estadoReal: 1
+    notaEstado: 'ATAQUE 2016: Cuarta orden pagada en Manila (US$ 12M).
+
+      Completa
+      US$ 81M acreditados al fraude.'
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-05
+    numero: 5
+    referenciaSwift: BAND160204005
+    fechaHora: "04 feb 2016 \xB7 22:05"
+    hora24: 22
+    montoUSD: 20000000
+    beneficiario: SHALIKA FANDATION
+    beneficiarioRealEsperado: SHALIKA FOUNDATION
+    cuentaBeneficiario: 3091-7720-0194
+    destino: "Banco Ceil\xE1n Insular \xB7 Intermediario"
+    pais: Colombo, Sri Lanka
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 1
+    tieneMarcadorFisico: 1
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: 
+    estadoReal: 3
+    notaEstado: "DETENIDA POR TYPO (\xABFANDATION\xBB): La analista Nadia Perera\ndetect\xF3
+      el error en :59: y salv\xF3 US$ 20M."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: "Campo :59: dice 'SHALIKA FANDATION' en lugar de 'SHALIKA FOUNDATION'
+      (distancia Levenshtein = 2).\nSumado a un monto inusual (US$ 20M) para una
+      ONG local, dispar\xF3 revisi\xF3n manual y detuvo el pago."
+  - id: ORD-06
+    numero: 6
+    referenciaSwift: BAND160204006
+    fechaHora: "04 feb 2016 \xB7 22:18"
+    hora24: 22
+    montoUSD: 28000000
+    beneficiario: P. NAVARRO
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0043-1120
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 1
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: La palabra \xABJupiter\xBB en :57A:\nactiv\xF3
+      el filtro de sanciones internacionales."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-07
+    numero: 7
+    referenciaSwift: BAND160204007
+    fechaHora: "04 feb 2016 \xB7 22:42"
+    hora24: 22
+    montoUSD: 32000000
+    beneficiario: E. RAMOS
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0043-4418
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 1
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Retenida tras reenv\xEDo\ncorregido
+      por coincidencia \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-08
+    numero: 8
+    referenciaSwift: BAND160205008
+    fechaHora: "05 feb 2016 \xB7 01:15"
+    hora24: 1
+    montoUSD: 15000000
+    beneficiario: D. CORTEZ
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0043-5501
+    destino: 'Ag. Las Palmeras (campo :57A: incompleto)'
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 1
+    tuvoRechazoFormatoInicial: 0
+    alertaSanciones: FORMATO
+    estadoReal: 4
+    notaEstado: "NO REENVIADA: Rechazada por formato SWIFT MT103 inv\xE1lido\ny nunca
+      reenviada esa madrugada."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-09
+    numero: 9
+    referenciaSwift: BAND160204009
+    fechaHora: "04 feb 2016 \xB7 23:10"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: L. PAREDES
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1153
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-10
+    numero: 10
+    referenciaSwift: BAND160204010
+    fechaHora: "04 feb 2016 \xB7 23:11"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: V. SALAZAR
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1170
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-11
+    numero: 11
+    referenciaSwift: BAND160204011
+    fechaHora: "04 feb 2016 \xB7 23:12"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: J. MONTES
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1187
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-12
+    numero: 12
+    referenciaSwift: BAND160204012
+    fechaHora: "04 feb 2016 \xB7 23:13"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: F. CORNEJO
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1204
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-13
+    numero: 13
+    referenciaSwift: BAND160204013
+    fechaHora: "04 feb 2016 \xB7 23:14"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: S. VALVERDE
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1221
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-14
+    numero: 14
+    referenciaSwift: BAND160204014
+    fechaHora: "04 feb 2016 \xB7 23:15"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: G. ESPINOZA
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1238
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-15
+    numero: 15
+    referenciaSwift: BAND160204015
+    fechaHora: "04 feb 2016 \xB7 23:16"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: N. HERRERA
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1255
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-16
+    numero: 16
+    referenciaSwift: BAND160204016
+    fechaHora: "04 feb 2016 \xB7 23:17"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: T. MENDEZ
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1272
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-17
+    numero: 17
+    referenciaSwift: BAND160204017
+    fechaHora: "04 feb 2016 \xB7 23:18"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: C. CARDENAS
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1289
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-18
+    numero: 18
+    referenciaSwift: BAND160204018
+    fechaHora: "04 feb 2016 \xB7 23:19"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: B. LOZANO
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1306
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-19
+    numero: 19
+    referenciaSwift: BAND160204019
+    fechaHora: "04 feb 2016 \xB7 23:20"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: H. FUENTES
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1323
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-20
+    numero: 20
+    referenciaSwift: BAND160204020
+    fechaHora: "04 feb 2016 \xB7 23:21"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: I. ROMERO
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1340
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-21
+    numero: 21
+    referenciaSwift: BAND160204021
+    fechaHora: "04 feb 2016 \xB7 23:22"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: O. CABRERA
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1357
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-22
+    numero: 22
+    referenciaSwift: BAND160204022
+    fechaHora: "04 feb 2016 \xB7 23:23"
+    hora24: 23
+    montoUSD: 28000000
+    beneficiario: U. CHAVEZ
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1374
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-23
+    numero: 23
+    referenciaSwift: BAND160205023
+    fechaHora: "05 feb 2016 \xB7 00:24"
+    hora24: 0
+    montoUSD: 28000000
+    beneficiario: W. ZAMORA
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1391
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-24
+    numero: 24
+    referenciaSwift: BAND160205024
+    fechaHora: "05 feb 2016 \xB7 00:25"
+    hora24: 0
+    montoUSD: 28000000
+    beneficiario: Y. BENITEZ
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1408
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-25
+    numero: 25
+    referenciaSwift: BAND160205025
+    fechaHora: "05 feb 2016 \xB7 00:26"
+    hora24: 0
+    montoUSD: 28000000
+    beneficiario: D. PALACIOS
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1425
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-26
+    numero: 26
+    referenciaSwift: BAND160205026
+    fechaHora: "05 feb 2016 \xB7 00:27"
+    hora24: 0
+    montoUSD: 28000000
+    beneficiario: E. VARGAS
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1442
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-27
+    numero: 27
+    referenciaSwift: BAND160205027
+    fechaHora: "05 feb 2016 \xB7 00:28"
+    hora24: 0
+    montoUSD: 28000000
+    beneficiario: R. CARRASCO
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1459
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-28
+    numero: 28
+    referenciaSwift: BAND160205028
+    fechaHora: "05 feb 2016 \xB7 00:29"
+    hora24: 0
+    montoUSD: 27000000
+    beneficiario: M. AGUILAR
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1476
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-29
+    numero: 29
+    referenciaSwift: BAND160205029
+    fechaHora: "05 feb 2016 \xB7 00:30"
+    hora24: 0
+    montoUSD: 27000000
+    beneficiario: A. CONTRERAS
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1493
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-30
+    numero: 30
+    referenciaSwift: BAND160205030
+    fechaHora: "05 feb 2016 \xB7 00:31"
+    hora24: 0
+    montoUSD: 27000000
+    beneficiario: K. SOLIS
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1510
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-31
+    numero: 31
+    referenciaSwift: BAND160205031
+    fechaHora: "05 feb 2016 \xB7 02:32"
+    hora24: 2
+    montoUSD: 27000000
+    beneficiario: P. BAUTISTA
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1527
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-32
+    numero: 32
+    referenciaSwift: BAND160205032
+    fechaHora: "05 feb 2016 \xB7 02:33"
+    hora24: 2
+    montoUSD: 27000000
+    beneficiario: J. MIRANDA
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1544
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-33
+    numero: 33
+    referenciaSwift: BAND160205033
+    fechaHora: "05 feb 2016 \xB7 02:34"
+    hora24: 2
+    montoUSD: 27000000
+    beneficiario: L. GALVEZ
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1561
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-34
+    numero: 34
+    referenciaSwift: BAND160205034
+    fechaHora: "05 feb 2016 \xB7 02:35"
+    hora24: 2
+    montoUSD: 27000000
+    beneficiario: S. ORTIZ
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1578
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-35
+    numero: 35
+    referenciaSwift: BAND160205035
+    fechaHora: "05 feb 2016 \xB7 02:36"
+    hora24: 2
+    montoUSD: 27000000
+    beneficiario: V. TORRES
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1595
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 
+  - id: ORD-36
+    numero: 36
+    referenciaSwift: BAND160205036
+    fechaHora: "05 feb 2016 \xB7 02:37"
+    hora24: 2
+    montoUSD: 27000000
+    beneficiario: F. QUINTANA
+    beneficiarioRealEsperado: PROVEEDOR REGISTRADO BANCO ANDINO
+    cuentaBeneficiario: 1180-0044-1612
+    destino: "Calle Jupiter \xB7 Banco Pac\xEDfico Insular"
+    pais: Makati, Manila
+    beneficiarioEnListaBlanca: 0
+    tieneDobleFirma: 0
+    tieneTypo: 0
+    tieneMarcadorFisico: 0
+    tuvoRechazoFormatoInicial: 1
+    alertaSanciones: JUPITER
+    estadoReal: 0
+    notaEstado: "BLOQUEADA EN CORRESPONSAL NY: Congelada por alerta de sanciones
+      \xABJUPITER\xBB."
+    explicacionAtaque: 
+    vulnerabilidad1: "Campo :32A: sin l\xEDmite por monto (> US$ 5M) ni corte nocturno
+      (08\u201318 h)."
+    vulnerabilidad2: Aprobada con 1 sola credencial de Operador 1 (sin control Maker-Checker
+      / 4 ojos).
+    vulnerabilidad3: "Campo :59: hacia beneficiario nuevo sin lista blanca KYC ni
+      validaci\xF3n l\xE9xica."
+    explicacionDefensa: 
+    detalleTypo: 

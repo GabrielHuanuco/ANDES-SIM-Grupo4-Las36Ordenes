@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="AndesSim.Ordenes36.csproj" />
+  <Project Path="AndesSim.Ordenes36.Editor.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="AndesSim.Ordenes36.Tests.Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+</Solution>
