@@ -543,41 +543,56 @@
     </div>
   </section>
 
-  <!-- ==================== SLIDE 3: CÓMO FUE EL ATAQUE ==================== -->
+  <!-- ==================== SLIDE 3: 7 FASES CYBER KILL CHAIN + NIST ==================== -->
   <section class="slide">
-    <span class="kicker k-red">● 2. ANATOMÍA DEL ATAQUE (4–5 FEB 2016)</span>
-    <h2>Paso a paso: ¿Cómo se ejecutó el robo?</h2>
+    <span class="kicker k-red">● 2. CIBERSEGURIDAD: CYBER KILL CHAIN (7 FASES) + NIST CSF 2.0</span>
+    <h2>Las 7 Fases del Ciberataque al Banco (Lockheed Martin)</h2>
     <p class="lead">
-      El ataque combinó intrusión sigilosa, sabotaje de software local y explotación de ventanas horarias sin supervisión humana.
+      El ataque al banco siguió las <b>7 fases de la Cyber Kill Chain</b>. Bajo <b>NIST CSF 2.0 (Gobernar GV y Proteger PR)</b>, basta romper <b>una sola fase</b> para detener el robo.
     </p>
-    <div class="timeline">
-      <div class="step">
-        <div class="step-num" style="background:rgba(255,75,66,0.2); color:var(--red);">01</div>
-        <h3>20:36 h · Acceso Indebido</h3>
-        <p>El atacante inicia sesión en la mesa SWIFT con <b>una sola credencial comprometida</b>, fuera del horario laboral (08:00–18:00 h) y sin validación de segundo autorizador.</p>
+    <div style="display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px;">
+      <div class="card cyan" style="padding:12px 9px; text-align:center;">
+        <div class="step-num" style="background:rgba(56,189,248,0.2); color:var(--cyan); margin:0 auto 6px;">1</div>
+        <h3 style="font-size:13px;">Reconocimiento</h3>
+        <p style="font-size:11.5px;">Investigan correos y roles de empleados del banco.</p>
       </div>
-      <div class="step">
-        <div class="step-num" style="background:rgba(255,194,74,0.2); color:var(--amber);">02</div>
-        <h3>Parcheo de <code>gp.ocx</code></h3>
-        <p>Modifica apenas <b>2 bytes</b> del archivo <code>gp.ocx</code> (controlador de la impresora de confirmaciones) para que los recibos en papel nunca se impriman y nadie note el robo.</p>
+      <div class="card cyan" style="padding:12px 9px; text-align:center;">
+        <div class="step-num" style="background:rgba(56,189,248,0.2); color:var(--cyan); margin:0 auto 6px;">2</div>
+        <h3 style="font-size:13px;">Armamento</h3>
+        <p style="font-size:11.5px;">Preparan un currículum falso con enlace a malware.</p>
       </div>
-      <div class="step">
-        <div class="step-num" style="background:rgba(56,189,248,0.2); color:var(--cyan);">03</div>
-        <h3>Lote de 36 MT103</h3>
-        <p>Emite 36 transferencias millonarias (por ejemplo, <b>Orden 01 por US$ 30M</b>). Al ser rechazadas 35 por formato inicial, las reenvía corregidas esa misma noche (1 no se reenvía).</p>
+      <div class="card amber" style="padding:12px 9px; text-align:center;">
+        <div class="step-num" style="background:rgba(255,194,74,0.2); color:var(--amber); margin:0 auto 6px;">3</div>
+        <h3 style="font-size:13px;">Entrega</h3>
+        <p style="font-size:11.5px;">Ene. 2015: envían el falso CV a 16 trabajadores.</p>
       </div>
-      <div class="step">
-        <div class="step-num" style="background:rgba(56,242,138,0.2); color:var(--emerald);">04</div>
-        <h3>Desenlace Real</h3>
-        <p><b>30 bloqueadas</b> por coincidencia de sanción («JUPITER»), <b>4 pagadas</b> (US$ 81M robados), <b>1 detenida</b> por error tipográfico («Fandation», US$ 20M) y <b>1 no reenviada</b>.</p>
+      <div class="card amber" style="padding:12px 9px; text-align:center;">
+        <div class="step-num" style="background:rgba(255,194,74,0.2); color:var(--amber); margin:0 auto 6px;">4</div>
+        <h3 style="font-size:13px;">Explotación</h3>
+        <p style="font-size:11.5px;">Al menos 3 PCs descargan y ejecutan el archivo.</p>
+      </div>
+      <div class="card red" style="padding:12px 9px; text-align:center;">
+        <div class="step-num" style="background:rgba(255,75,66,0.2); color:var(--red); margin:0 auto 6px;">5</div>
+        <h3 style="font-size:13px;">Instalación</h3>
+        <p style="font-size:11.5px;">Dejan una puerta trasera oculta todo el 2015.</p>
+      </div>
+      <div class="card red" style="padding:12px 9px; text-align:center;">
+        <div class="step-num" style="background:rgba(255,75,66,0.2); color:var(--red); margin:0 auto 6px;">6</div>
+        <h3 style="font-size:13px;">Comando y Control</h3>
+        <p style="font-size:11.5px;">Llegan a SWIFT y parchean 2 bytes de <code>gp.ocx</code>.</p>
+      </div>
+      <div class="card red" style="padding:12px 9px; text-align:center;">
+        <div class="step-num" style="background:rgba(255,75,66,0.2); color:var(--red); margin:0 auto 6px;">7</div>
+        <h3 style="font-size:13px;">Acciones</h3>
+        <p style="font-size:11.5px;">4 feb. 2016: 36 órdenes SWIFT por US$ 951M.</p>
       </div>
     </div>
-    <div class="card red" style="margin-top:18px;">
-      <h3>🔍 Las 3 Fallas Técnicas que Permitieron el Fraude (Auditadas en nuestra App AR)</h3>
-      <div class="grid-3" style="margin-top:10px;">
-        <p><b>Falla 1 — Campo <code>:32A:</code> y Horario:</b> Sin tope automático de monto ni bloqueo nocturno (US$ 30M a las 20:58 h).</p>
-        <p><b>Falla 2 — Sin Doble Firma (4 Ojos):</b> Una sola credencial creó y aprobó el mensaje MT103 sin control <i>Maker-Checker</i> ni MFA.</p>
-        <p><b>Falla 3 — Campo <code>:59:</code> sin Lista Blanca:</b> Beneficiarios inéditos aceptados sin validación KYC/AML ni filtro léxico.</p>
+    <div class="card green" style="margin-top:14px;">
+      <h3>🛡️ Las 3 Fallas Auditadas y su Defensa NIST CSF 2.0 (GV Gobernar · PR Proteger · MITRE T1565.001)</h3>
+      <div class="grid-3" style="margin-top:8px;">
+        <p><b>1. Campo <code>:32A:</code> y Horario:</b> Sin tope ni bloqueo nocturno → <b>Defensa:</b> límite automático US$ 5M y ventana 08–18h.</p>
+        <p><b>2. Sin Doble Firma (4 Ojos):</b> 1 sola credencial aprobó el envío → <b>Defensa:</b> política <i>Maker-Checker</i> + token MFA.</p>
+        <p><b>3. Campo <code>:59:</code> sin Lista Blanca:</b> Cuentas nuevas sin filtro → <b>Defensa:</b> Lista Blanca KYC + distancia Levenshtein.</p>
       </div>
     </div>
   </section>
@@ -642,6 +657,7 @@
           <li><b><code>GameManager.cs</code>:</b> Singleton del contrato común (<code>RegisterEvidence</code>, <code>ApplyDefense</code>, <code>EndScenario</code>).</li>
           <li><b><code>RuleEngine.cs</code> + <code>TypoDetector.cs</code>:</b> motor puro en C# que evalúa las 36 órdenes y calcula la distancia de Levenshtein.</li>
           <li><b><code>OrderTarget.cs</code> + <code>OrderCard.cs</code> + <code>Interactive3DCard.cs</code>:</b> anclaje AR, diorama 3D y detección de toques por raycast.</li>
+          <li><b><code>TutorialDroneGuide.cs</code> (ANDES-BOT):</b> robot 3D volador con 7 locuciones de voz en español, subtítulos, panel de 7 Fases Kill Chain y reacción automática.</li>
           <li><b><code>UIManager.cs</code> + <code>InventoryUI.cs</code> + <code>ScanHUD.cs</code>:</b> Menú SOC, retícula, inventario 36 órdenes, Modo Simulador 3D y Reporte Final.</li>
         </ul>
       </div>
@@ -851,30 +867,60 @@
     </div>
   </section>
 
-  <!-- ==================== SLIDE 11: CONCLUSIONES Y CIERRE ==================== -->
+  <!-- ==================== SLIDE 11: ERRORES RESUELTOS Y USO DE IA ==================== -->
   <section class="slide">
-    <span class="kicker k-green">● 10. CONCLUSIONES — GRUPO 4</span>
-    <h2>Lecciones de Ciberseguridad y Valor de la AR</h2>
+    <span class="kicker k-amber">● 10. ERRORES RESUELTOS Y USO DE IA</span>
+    <h2>Desafíos Técnicos Superados y Apoyo de Inteligencia Artificial</h2>
     <p class="lead">
-      Convertir un incidente financiero complejo en una experiencia táctil de Realidad Aumentada permite comprender en minutos por qué falló la seguridad y cómo se corrige técnicamente.
+      Durante el desarrollo en Unity 6 + Vuforia 11.4 resolvimos problemas reales de renderizado, compilación Android y sincronización, apoyándonos de manera transparente en herramientas de IA.
+    </p>
+    <div class="grid-2">
+      <div class="card red">
+        <h3>🛠️ 4 Errores Técnicos Resueltos</h3>
+        <ul>
+          <li><b>1. Tarjetas 3D en color rosa/magenta (URP):</b> los materiales creados en memoria no se guardaban en el prefab. <i>Solución:</i> persistir los materiales URP Unlit (<code>.mat</code>) en disco.</li>
+          <li><b>2. Ambigüedad <code>CS0104: 'Image'</code>:</b> conflicto entre <code>UnityEngine.UI.Image</code> y <code>Vuforia.Image</code>. <i>Solución:</i> alias explícito <code>using Image = UnityEngine.UI.Image;</code>.</li>
+          <li><b>3. Mínimo Android API Level 29:</b> Vuforia 11.4 exigía Android 10 para compilar el APK. <i>Solución:</i> configurar <code>AndroidApiLevel29</code> y desactivar ARCore obligatorio.</li>
+          <li><b>4. Bloqueo de <code>bee_backend / tundra.log.json</code>:</b> caché bloqueado tras actualizar la rama. <i>Solución:</i> limpieza de <code>Library/Bee/</code> y recompilación limpia.</li>
+        </ul>
+      </div>
+      <div class="card cyan">
+        <h3>🤖 Uso Responsable de Inteligencia Artificial</h3>
+        <ul>
+          <li><b>Diagnóstico y arquitectura:</b> apoyo con IA (Gemini / Antigravity) para depurar errores de URP, Vuforia y Android SDK, y estructurar las 4 pruebas unitarias NUnit.</li>
+          <li><b>Narrador de voz ANDES-BOT:</b> síntesis de las 7 locuciones tutoriales en español (<code>TutorialDroneGuide.cs</code>) con subtítulos y panel interactivo de las 7 fases Kill Chain.</li>
+          <li><b>Validación del Grupo 4:</b> todo el código, modelos 3D en Blender, marcadores impresos y pruebas en celular fueron integrados y verificados por los 4 integrantes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 12: CONCLUSIONES Y CIERRE ==================== -->
+  <section class="slide">
+    <span class="kicker k-green">● 11. CONCLUSIONES Y REPOSITORIO — GRUPO 4</span>
+    <h2>Lecciones de Ciberseguridad y Acceso al Proyecto</h2>
+    <p class="lead">
+      Convertir un incidente financiero complejo en una experiencia táctil de Realidad Aumentada con guía de voz (<b>ANDES-BOT</b>) permite comprender en minutos por qué falló la seguridad y cómo se corrige técnicamente.
     </p>
     <div class="grid-3">
       <div class="card cyan">
         <h3>1. Defensa en Profundidad</h3>
-        <p>Nunca se debe depender de un solo control (ni de la suerte de un error ortográfico). La combinación de <b>límites, horario, 4 ojos y KYC</b> neutraliza el ataque en origen.</p>
+        <p>Nunca se debe depender de un solo control ni de un error ortográfico. Combinar <b>límites, horario, 4 ojos y KYC</b> neutraliza el ataque en origen.</p>
       </div>
       <div class="card amber">
         <h3>2. Aprendizaje Visual en AR</h3>
-        <p>Ver el paquete <code>MT103</code> viajar, la impresora <code>gp.ocx</code> fallar y el escudo verde frenar las 36 órdenes facilita la comprensión técnica frente a diapositivas estáticas.</p>
+        <p>Ver el paquete <code>MT103</code> viajar, la impresora <code>gp.ocx</code> fallar, el robot <b>ANDES-BOT</b> guiar con voz y el escudo verde frenar las 36 órdenes facilita el aprendizaje.</p>
       </div>
       <div class="card green">
         <h3>3. Código Limpio y Reproducible</h3>
-        <p>Todo el escenario se reconstruye con un clic (<code>ANDES-SIM › 1</code>), cumple el contrato común del curso y está versionado en GitHub con pruebas automatizadas.</p>
+        <p>Todo el escenario se reconstruye con un clic (<code>ANDES-SIM › 1</code>), cumple el contrato común del curso y está versionado en GitHub con 4/4 tests.</p>
       </div>
     </div>
-    <div class="highlight-box" style="margin-top:22px; text-align:center; font-size:16px;">
-      <b>¡Muchas gracias por su atención!</b> · <b>Grupo 4 — Escenario 4 «Las 36 Órdenes» (AR)</b><br/>
-      <span style="color:var(--cyan); font-size:13.5px;">Repositorio GitHub: github.com/GabrielHuanuco/ANDES-SIM-Grupo4-Las36Ordenes</span>
+    <div class="highlight-box" style="margin-top:20px; text-align:center; font-size:16px;">
+      <b>¡Muchas gracias por su atención!</b> · <b>Grupo 4 — Escenario 4 «Las 36 Órdenes» (AR) · NRC 30188</b><br/>
+      <a href="https://github.com/GabrielHuanuco/ANDES-SIM-Grupo4-Las36Ordenes" target="_blank" rel="noopener" style="color:var(--gold); font-weight:800; font-size:17px; text-decoration:none;">
+        🔗 https://github.com/GabrielHuanuco/ANDES-SIM-Grupo4-Las36Ordenes
+      </a>
     </div>
   </section>
 
