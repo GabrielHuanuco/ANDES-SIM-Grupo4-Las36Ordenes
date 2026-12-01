@@ -804,6 +804,85 @@ namespace AndesSim.Ordenes36.EditorTools
             uiMgr.btnCerrarCreditos = CreateButton("Btn_Cerrar_Cred", credCard, new Vector2(0.5f, 0.095f), new Vector2(0.5f, 0.095f),
                 new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(220, 48), ColPrimaryBtn, out _, "Cerrar", 19);
             credPanel.gameObject.SetActive(false);
+
+            // ==================== 7. ASISTENTE ROBOT 3D VOLADOR (ANDES-BOT + 7 FASES KILL CHAIN) ====================
+            BuildTutorialDroneGuide(safeRt);
+        }
+
+        static void BuildTutorialDroneGuide(RectTransform safeRt)
+        {
+            var botGo = new GameObject("ANDES_BOT_Guide");
+            var bot = botGo.AddComponent<TutorialDroneGuide>();
+            bot.materialBase = AssetDatabase.LoadAssetAtPath<Material>($"{Root}/Materials/Ficha_Estado.mat");
+            bot.clip01IntroBanco = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/Tutorial/tut_01_intro_banco.wav");
+            bot.clip02KillChain1a4 = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/Tutorial/tut_02_killchain_1_4.wav");
+            bot.clip03KillChain5a7 = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/Tutorial/tut_03_killchain_5_7.wav");
+            bot.clip04AtaqueClasificar = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/Tutorial/tut_04_ataque_clasificar.wav");
+            bot.clip05AnalisisTypo = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/Tutorial/tut_05_analisis_typo.wav");
+            bot.clip06DefensaSolucion = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/Tutorial/tut_06_defensa_solucion.wav");
+            bot.clip07VictoriaCierre = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/Tutorial/tut_07_victoria_cierre.wav");
+
+            // Botón flotante discreto en esquina inferior derecha para ocultar/mostrar el Bot
+            bot.btnToggleCollapse = CreateButton("Btn_Toggle_Bot", safeRt,
+                new Vector2(0.985f, 0.015f), new Vector2(0.985f, 0.015f), new Vector2(1f, 0f),
+                Vector2.zero, new Vector2(170, 42), ColSlateBtn, out bot.txtToggleCollapse, "Ocultar Bot", 15);
+
+            // Tarjeta compacta inferior de diálogo del robot volador
+            var botCard = CreateBox("Panel_Bot_Tutorial", safeRt,
+                new Vector2(0.02f, 0.015f), new Vector2(0.88f, 0.015f), new Vector2(0.5f, 0f),
+                Vector2.zero, new Vector2(0, 142), new Color(0.043f, 0.075f, 0.135f, 0.94f), raycast: true);
+            bot.panelBotCard = botCard.gameObject;
+
+            var accentBar = CreateAccentBar("Bot_AccentBar", botCard, top: true, ColSkyAccent, 3.5f);
+            bot.imgAccentBar = accentBar.GetComponent<Image>();
+
+            bot.txtStepBadge = CreateText("Bot_Badge", botCard,
+                new Vector2(0.018f, 0.72f), new Vector2(0.60f, 0.94f), new Vector2(0f, 0.5f),
+                Vector2.zero, Vector2.zero, 16, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, ColSkyAccent);
+
+            // Botonera compacta arriba a la derecha de la tarjeta del Bot
+            bot.btnPrev = CreateButton("Bot_Btn_Prev", botCard,
+                new Vector2(0.62f, 0.83f), new Vector2(0.69f, 0.83f), new Vector2(0.5f, 0.5f),
+                Vector2.zero, new Vector2(0, 32), ColSlateBtn, out _, "< Ant", 14);
+            bot.btnRepeat = CreateButton("Bot_Btn_Repeat", botCard,
+                new Vector2(0.70f, 0.83f), new Vector2(0.79f, 0.83f), new Vector2(0.5f, 0.5f),
+                Vector2.zero, new Vector2(0, 32), ColSlateBtn, out _, "Repetir", 14);
+            bot.btnNext = CreateButton("Bot_Btn_Next", botCard,
+                new Vector2(0.80f, 0.83f), new Vector2(0.88f, 0.83f), new Vector2(0.5f, 0.5f),
+                Vector2.zero, new Vector2(0, 32), ColPrimaryBtn, out _, "Sig >", 14);
+            bot.btnKillChain = CreateButton("Bot_Btn_KillChain", botCard,
+                new Vector2(0.89f, 0.83f), new Vector2(0.985f, 0.83f), new Vector2(0.5f, 0.5f),
+                Vector2.zero, new Vector2(0, 32), new Color(0.58f, 0.34f, 0.04f, 0.98f), out _, "7 Fases", 14);
+
+            bot.txtSubtitle = CreateText("Bot_Subtitle", botCard,
+                new Vector2(0.018f, 0.30f), new Vector2(0.982f, 0.68f), new Vector2(0f, 0.5f),
+                Vector2.zero, Vector2.zero, 16, FontStyles.Normal, TextAlignmentOptions.MidlineLeft, ColTextPrimary);
+
+            bot.txtActionHint = CreateText("Bot_ActionHint", botCard,
+                new Vector2(0.018f, 0.04f), new Vector2(0.982f, 0.28f), new Vector2(0f, 0.5f),
+                Vector2.zero, Vector2.zero, 15, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, ColEmerald);
+
+            // Panel Modal Interactivo: Las 7 Fases de la Cyber Kill Chain (Caso Banco Andino)
+            var kcCard = CreateModalCard("Panel_KillChain_7Fases", safeRt, new Vector2(1060, 700),
+                new Color(1f, 0.76f, 0.29f), "CYBER KILL CHAIN · LAS 7 FASES DEL ATAQUE AL BANCO", out var kcPanel);
+            bot.panelKillChain = kcPanel.gameObject;
+
+            var kcBox = CreateBox("KC_BodyBox", kcCard, new Vector2(0.04f, 0.16f), new Vector2(0.96f, 0.82f),
+                new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, ColSubSurface, raycast: false);
+            CreateText("KC_Body", kcBox, new Vector2(0.035f, 0.04f), new Vector2(0.965f, 0.96f),
+                new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, 18, FontStyles.Normal, TextAlignmentOptions.TopLeft, ColTextBody).text =
+                "<color=#38BDF8><b>1. RECONOCIMIENTO (Investigar):</b></color> Identificaron correos y roles de empleados del banco.\n" +
+                "<color=#38BDF8><b>2. ARMAMENTO (Preparar):</b></color> Prepararon un currículum falso con un enlace a malware.\n" +
+                "<color=#F59E0B><b>3. ENTREGA (Enviar):</b></color> Ene. 2015: enviaron el falso CV a 16 correos internos del banco.\n" +
+                "<color=#F59E0B><b>4. EXPLOTACIÓN (Ejecutar):</b></color> Al menos 3 computadoras descargaron y ejecutaron el archivo.\n" +
+                "<color=#EF4444><b>5. INSTALACIÓN (Persistir):</b></color> Instalaron una puerta trasera que permaneció oculta todo 2015.\n" +
+                "<color=#EF4444><b>6. COMANDO Y CONTROL (Controlar):</b></color> Movimiento lateral hasta la terminal SWIFT y parcheo de 2 bytes en la impresora <b>gp.ocx</b>.\n" +
+                "<color=#EF4444><b>7. ACCIONES SOBRE EL OBJETIVO:</b></color> 4 feb. 2016: <b>36 órdenes SWIFT por US$ 951M</b> (US$ 81M robados, US$ 20M detenidos por el typo «Fandation»).\n\n" +
+                "<color=#10B981><b>REGLA DE DEFENSA (Lockheed Martin):</b></color> El atacante necesita completar las 7 fases; <b>basta romper UNA</b> con nuestros 3 controles (Límites/Horario, Doble Firma MFA y Lista Blanca KYC) para detener el robo.";
+
+            bot.btnCloseKillChain = CreateButton("Btn_Cerrar_KC", kcCard, new Vector2(0.5f, 0.08f), new Vector2(0.5f, 0.08f),
+                new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(240, 48), ColPrimaryBtn, out _, "Entendido", 19);
+            kcPanel.gameObject.SetActive(false);
         }
 
         // ------------------------------------------------------------------ Helpers UI & Editor

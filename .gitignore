@@ -9,6 +9,7 @@
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
 /.plastic/
+/.utmp/
 
 # Tarball pesado de Vuforia (>100 MB, supera el límite de GitHub sin LFS)
 /Packages/com.ptc.vuforia.engine-*.tgz

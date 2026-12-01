@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ANDES-SIM · Escenario 4: Las 36 Órdenes (AR) — Grupo 4</title>
+<style>
+  :root {
+    --bg: #060b14;
+    --bg-card: #0e1726;
+    --bg-sub: #152238;
+    --border: #243652;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --emerald: #38f28a;
+    --amber: #ffc24a;
+    --red: #ff4b42;
+    --gold: #ffd64f;
+    --navy: #0c325d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: radial-gradient(circle at 18% 20%, #0d1d35 0%, #060b14 60%);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    user-select: none;
+  }
+
+  /* Fondo de cuadrícula holográfica SOC */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Barra superior fija */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 50px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(6, 11, 20, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    z-index: 50;
+    font-size: 13px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+
+  .pulse-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 10px var(--emerald);
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.6; }
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pill-btn {
+    background: var(--bg-sub);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pill-btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateY(-1px);
+  }
+
+  /* Contenedor de slides */
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 50px 0 56px 0;
+    padding: 28px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(40px) scale(0.985);
+    pointer-events: none;
+    transition: opacity 0.42s ease, transform 0.42s cubic-bezier(.22,.61,.36,1);
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .slide.prev {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.985);
+  }
+
+  /* Tipografía de slides */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    width: fit-content;
+    margin-bottom: 12px;
+    border: 1px solid currentColor;
+  }
+  .k-cyan { color: var(--cyan); background: rgba(56, 189, 248, 0.1); }
+  .k-red { color: var(--red); background: rgba(255, 75, 66, 0.12); }
+  .k-amber { color: var(--amber); background: rgba(255, 194, 74, 0.12); }
+  .k-green { color: var(--emerald); background: rgba(56, 242, 138, 0.12); }
+
+  h1 {
+    font-size: clamp(34px, 4.4vw, 56px);
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, #38f28a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  h2 {
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 14px;
+    color: #fff;
+  }
+
+  .lead {
+    font-size: clamp(15px, 1.45vw, 19px);
+    color: #cbd5e1;
+    line-height: 1.55;
+    max-width: 960px;
+    margin-bottom: 22px;
+  }
+
+  /* Grids y tarjetas */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+  .card {
+    background: linear-gradient(160deg, rgba(16, 27, 45, 0.94), rgba(10, 17, 30, 0.96));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent, var(--cyan));
+  }
+  .card.red { --accent: var(--red); border-color: rgba(255, 75, 66, 0.35); }
+  .card.amber { --accent: var(--amber); border-color: rgba(255, 194, 74, 0.35); }
+  .card.green { --accent: var(--emerald); border-color: rgba(56, 242, 138, 0.35); }
+  .card.cyan { --accent: var(--cyan); border-color: rgba(56, 189, 248, 0.35); }
+
+  .card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+
+  .card p, .card li {
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+
+  .card ul { padding-left: 18px; margin-top: 6px; }
+  .card li { margin-bottom: 5px; }
+
+  .stat-num {
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+  .c-red { color: var(--red); }
+  .c-amber { color: var(--amber); }
+  .c-green { color: var(--emerald); }
+  .c-cyan { color: var(--cyan); }
+  .c-gold { color: var(--gold); }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .badge {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #e0f2fe;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Timeline horizontal */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    position: relative;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  /* Bloques de código limpios y legibles */
+  .code-wrap {
+    background: #080f1c;
+    border: 1px solid #263b5c;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+  .code-header {
+    background: #101c31;
+    padding: 9px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--cyan);
+    border-bottom: 1px solid #223554;
+  }
+  .dots { display: flex; gap: 6px; }
+  .dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  pre {
+    padding: 16px 18px;
+    font-family: "Cascadia Code", "Consolas", "Fira Code", monospace;
+    font-size: 13.3px;
+    line-height: 1.55;
+    overflow-x: auto;
+    color: #e2e8f0;
+    user-select: text;
+  }
+  .kw { color: #7dd3fc; font-weight: 600; }
+  .ty { color: #38f28a; }
+  .st { color: #fcd34d; }
+  .cm { color: #64748b; font-style: italic; }
+  .fn { color: #c084fc; }
+  .nu { color: #fb923c; }
+
+  /* Matriz 6x6 interactiva visual */
+  .matrix-box {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .cell {
+    height: 20px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #061018;
+  }
+  .cell.red { background: var(--red); color: #fff; }
+  .cell.amber { background: var(--amber); }
+  .cell.grey { background: #64748b; color: #fff; }
+  .cell.blue { background: var(--cyan); }
+  .cell.green { background: var(--emerald); }
+
+  /* Barra inferior de navegación */
+  .bottombar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 56px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(6, 11, 20, 0.9);
+    border-top: 1px solid rgba(56, 189, 248, 0.2);
+    z-index: 50;
+  }
+
+  .progress-track {
+    position: fixed;
+    bottom: 55px; left: 0; right: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    z-index: 51;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    width: 9%;
+    transition: width 0.35s ease;
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-btn {
+    background: var(--bg-sub);
+    color: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: var(--navy); border-color: var(--cyan); }
+  .nav-btn.primary {
+    background: linear-gradient(90deg, #0ea5e9, #10b981);
+    border: none;
+    color: #041019;
+  }
+
+  .slide-dots {
+    display: flex;
+    gap: 7px;
+  }
+  .sdot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: #334155;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .sdot.active {
+    background: var(--emerald);
+    width: 24px;
+    border-radius: 999px;
+  }
+
+  /* Tabla comparativa */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background: #101d32;
+    color: var(--cyan);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+  }
+
+  .highlight-box {
+    background: rgba(56, 242, 138, 0.08);
+    border: 1px solid rgba(56, 242, 138, 0.35);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: #dcfce7;
+  }
+
+  /* Modo impresión / Exportar PDF */
+  @media print {
+    body { overflow: visible; background: #060b14 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .topbar, .bottombar, .progress-track { display: none !important; }
+    .slide {
+      position: relative !important;
+      inset: 0 !important;
+      opacity: 1 !important;
+      transform: none !important;
+      page-break-after: always;
+      height: 100vh;
+      pointer-events: auto !important;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .slide { padding: 18px 20px; }
+    .grid-2, .grid-3, .grid-4, .timeline { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- Barra Superior -->
+<header class="topbar">
+  <div class="brand">
+    <span class="pulse-dot"></span>
+    <span>ANDES-SIM · CASO BANCO ANDINO · <span class="c-cyan">ESCENARIO 4 «LAS 36 ÓRDENES» (AR)</span></span>
+  </div>
+  <div class="top-actions">
+    <span style="color:var(--muted); font-size:12px;">Grupo 4 · NRC 30188</span>
+    <button class="pill-btn" onclick="toggleFullscreen()">⛶ Pantalla Completa (F)</button>
+    <button class="pill-btn" onclick="window.print()">🖨️ Exportar PDF</button>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- ==================== SLIDE 1: PORTADA ==================== -->
+  <section class="slide active">
+    <span class="kicker k-green">● SIMULADOR DE CIBERSEGURIDAD EN REALIDAD AUMENTADA</span>
+    <h1>ANDES-SIM: Caso Banco Andino<br/>Escenario 4 — «Las 36 Órdenes»</h1>
+    <p class="lead">
+      Experiencia interactiva en <b>Realidad Aumentada (Unity 6 + Vuforia)</b> que reconstruye el ciberataque bancario SWIFT de 2016,
+      permite auditar las vulnerabilidades técnicas de cada orden MT103 y demuestra cómo los controles defensivos evitan el robo de <b>US$ 951 millones</b>.
+    </p>
+    <div class="grid-3" style="margin-top:8px;">
+      <div class="card cyan">
+        <h3>🏫 Institución y Curso</h3>
+        <p><b>Universidad Continental</b><br/>Desarrollo de Videojuegos · NRC <b>30188</b><br/>Docente: Ing. Guillermo Peña García</p>
+      </div>
+      <div class="card green">
+        <h3>👥 Equipo Responsable</h3>
+        <p><b>Grupo 4 — Escenario 4 (AR)</b><br/>«Las 36 Órdenes SWIFT MT103»<br/>Integrado al contrato común <code>ANDES-SIM</code></p>
+      </div>
+      <div class="card amber">
+        <h3>🛡️ Enfoque Ético y Educativo</h3>
+        <p>Simulación 100% defensiva (Leyes N.° 30096 y N.° 29733). Entidades ficticias: <i>Banco Andino</i>, <i>Corresponsal Internacional</i> y <i>Banco Pacífico Insular</i>.</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge">Unity 6 (6000.5.10f1)</span>
+      <span class="badge">Vuforia Engine 11.4.4</span>
+      <span class="badge">C# · URP + Shader HologramGrid</span>
+      <span class="badge">Modelos 3D propios (Blender)</span>
+      <span class="badge">8 Marcadores Físicos + Simulador 3D</span>
+      <span class="badge">Android APK</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: CONTEXTO DEL BANCO ==================== -->
+  <section class="slide">
+    <span class="kicker k-red">● 1. CONTEXTO HISTÓRICO DEL CASO</span>
+    <h2>¿Qué pasó en el ciberataque al banco?</h2>
+    <p class="lead">
+      Entre el <b>4 y 5 de febrero de 2016</b>, un grupo de atacantes avanzados (<i>Lazarus</i>) comprometió la red interna de un banco central
+      —representado educativamente como <b>BANCO ANDINO</b>— y abusó de la red internacional de transferencias <b>SWIFT</b> para intentar vaciar sus reservas internacionales.
+    </p>
+    <div class="grid-4">
+      <div class="card cyan">
+        <div class="stat-num c-cyan">36</div>
+        <h3>Órdenes SWIFT MT103</h3>
+        <p>Enviadas en una sola madrugada aprovechando el cierre de jornada y el cambio de huso horario.</p>
+      </div>
+      <div class="card amber">
+        <div class="stat-num c-gold">US$ 951M</div>
+        <h3>Monto total en riesgo</h3>
+        <p>Casi mil millones de dólares solicitados desde la cuenta de reservas en el Corresponsal Internacional.</p>
+      </div>
+      <div class="card red">
+        <div class="stat-num c-red">US$ 81M</div>
+        <h3>Fondos robados (4 órdenes)</h3>
+        <p>4 transferencias lograron acreditarse y dispersarse en cuentas nuevas del Banco Pacífico Insular.</p>
+      </div>
+      <div class="card green">
+        <div class="stat-num c-green">US$ 20M</div>
+        <h3>Detenidos por un «Typo»</h3>
+        <p>La Orden 05 escribió <b>«SHALIKA FANDATION»</b> en lugar de <i>Foundation</i>, encendiendo la alerta manual.</p>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <b>¿Por qué es un caso clave en ciberseguridad?</b> Porque el ataque no explotó una falla del protocolo SWIFT en sí, sino <b>controles internos débiles</b> del banco emisor: credenciales sin doble aprobación, ausencia de límites nocturnos y sabotaje a la impresora de auditoría.
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: CÓMO FUE EL ATAQUE ==================== -->
+  <section class="slide">
+    <span class="kicker k-red">● 2. ANATOMÍA DEL ATAQUE (4–5 FEB 2016)</span>
+    <h2>Paso a paso: ¿Cómo se ejecutó el robo?</h2>
+    <p class="lead">
+      El ataque combinó intrusión sigilosa, sabotaje de software local y explotación de ventanas horarias sin supervisión humana.
+    </p>
+    <div class="timeline">
+      <div class="step">
+        <div class="step-num" style="background:rgba(255,75,66,0.2); color:var(--red);">01</div>
+        <h3>20:36 h · Acceso Indebido</h3>
+        <p>El atacante inicia sesión en la mesa SWIFT con <b>una sola credencial comprometida</b>, fuera del horario laboral (08:00–18:00 h) y sin validación de segundo autorizador.</p>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(255,194,74,0.2); color:var(--amber);">02</div>
+        <h3>Parcheo de <code>gp.ocx</code></h3>
+        <p>Modifica apenas <b>2 bytes</b> del archivo <code>gp.ocx</code> (controlador de la impresora de confirmaciones) para que los recibos en papel nunca se impriman y nadie note el robo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(56,189,248,0.2); color:var(--cyan);">03</div>
+        <h3>Lote de 36 MT103</h3>
+        <p>Emite 36 transferencias millonarias (por ejemplo, <b>Orden 01 por US$ 30M</b>). Al ser rechazadas 35 por formato inicial, las reenvía corregidas esa misma noche (1 no se reenvía).</p>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(56,242,138,0.2); color:var(--emerald);">04</div>
+        <h3>Desenlace Real</h3>
+        <p><b>30 bloqueadas</b> por coincidencia de sanción («JUPITER»), <b>4 pagadas</b> (US$ 81M robados), <b>1 detenida</b> por error tipográfico («Fandation», US$ 20M) y <b>1 no reenviada</b>.</p>
+      </div>
+    </div>
+    <div class="card red" style="margin-top:18px;">
+      <h3>🔍 Las 3 Fallas Técnicas que Permitieron el Fraude (Auditadas en nuestra App AR)</h3>
+      <div class="grid-3" style="margin-top:10px;">
+        <p><b>Falla 1 — Campo <code>:32A:</code> y Horario:</b> Sin tope automático de monto ni bloqueo nocturno (US$ 30M a las 20:58 h).</p>
+        <p><b>Falla 2 — Sin Doble Firma (4 Ojos):</b> Una sola credencial creó y aprobó el mensaje MT103 sin control <i>Maker-Checker</i> ni MFA.</p>
+        <p><b>Falla 3 — Campo <code>:59:</code> sin Lista Blanca:</b> Beneficiarios inéditos aceptados sin validación KYC/AML ni filtro léxico.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: NUESTRA PARTE (GRUPO 4) ==================== -->
+  <section class="slide">
+    <span class="kicker k-cyan">● 3. NUESTRO ESCENARIO — GRUPO 4</span>
+    <h2>Escenario 4: «Las 36 Órdenes» en Realidad Aumentada</h2>
+    <p class="lead">
+      El usuario apunta la cámara del celular a cualquiera de los <b>8 marcadores físicos impresos</b> (<code>ORD-01</code> a <code>ORD-08</code>) —o usa el <b>Simulador 3D</b>— para desplegar un <b>diorama holográfico 3D</b> y vivir el ciclo completo de ciberseguridad:
+    </p>
+    <div class="grid-3">
+      <div class="card red">
+        <h3>1 · ATAQUE (Revivir 2016)</h3>
+        <ul>
+          <li>Muestra el <b>paquete 3D <code>MT103</code></b> viajando por el arco SWIFT desde <i>Banco Andino</i> → <i>Corresponsal</i> → <i>Banco Pacífico Insular</i>.</li>
+          <li>Animación de la <b>impresora <code>gp.ocx</code></b> echando chispas (sabotaje de auditoría).</li>
+          <li><b>Matriz 6×6 interactiva</b> con las 36 órdenes reales (toca cualquier casilla para inspeccionarla).</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <h3>2 · ANÁLISIS TÉCNICO</h3>
+        <ul>
+          <li><b>Clasificación interactiva (RF-02):</b> el estudiante clasifica cada orden (<i>Pagada</i>, <i>Detenida</i> o <i>Bloqueada</i>).</li>
+          <li><b>Auditoría de 3 Fallas:</b> tarjetas 3D izquierdas tocables que resaltan <code>!SIN TOPE</code>, <code>!1 FIRMA</code> y <code>!SIN KYC</code>.</li>
+          <li><b>Detector de Typo (RF-03):</b> lupa 3D + análisis Levenshtein sobre <code>SHALIKA FANDATION</code> (Orden 05).</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <h3>3 · DEFENSA TÉCNICA</h3>
+        <ul>
+          <li>Tarjetas 3D derechas para activar los <b>3 controles del Motor de Reglas (RF-04)</b>:
+            Límites/Horario, Doble Firma + MFA y Lista Blanca + Léxico.</li>
+          <li>Se despliega un <b>Escudo Láser 3D verde</b> que intercepta y rebota el paquete <code>MT103</code> en Banco Andino.</li>
+          <li>Las <b>36 órdenes pasan a verde</b>: <code>RETENIDA POR DEFENSA · US$ 0 robados</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: CÓMO ESTÁ ELABORADO ==================== -->
+  <section class="slide">
+    <span class="kicker k-cyan">● 4. ARQUITECTURA E IMPLEMENTACIÓN</span>
+    <h2>¿Cómo está elaborado nuestro simulador AR?</h2>
+    <p class="lead">
+      El proyecto sigue una arquitectura modular en C# con separación clara entre lógica de negocio (<code>Core</code>), seguimiento espacial (<code>AR</code>), interfaz (<code>UI</code>) y audio (<code>Audio</code>).
+    </p>
+    <div class="grid-2">
+      <div class="card cyan">
+        <h3>⚙️ Motor, Tracking AR y Arte 3D</h3>
+        <ul>
+          <li><b>Unity 6 (6000.5.10f1) + URP:</b> pipeline gráfico ligero para Android con Post-Processing (Bloom) y shader propio <code>HologramGrid.shader</code>.</li>
+          <li><b>Vuforia Engine 11.4.4:</b> reconocimiento <i>From Image</i> sobre 8 marcadores físicos (`ORD-01..08`) con tolerancia a pérdida de tracking (`0.85s`) y botón <b>Fijar AR (Pin)</b>.</li>
+          <li><b>8 Modelos 3D propios en Blender (<code>.fbx</code>):</b> <code>Base_Holografica_AR</code>, nodos bancarios, <code>Impresora_GPOCX</code>, <code>Paquete_MT103</code>, <code>Escudo_SWIFT</code> y <code>Lupa_Forense</code>.</li>
+          <li><b>Audio SOC (<code>AudioManager.cs</code>):</b> 10 clips <code>.wav</code> (escaneo láser, alarma, chispas de impresora, bloqueo de escudo, clics).</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <h3>🧩 Estructura de Scripts y Contrato ANDES-SIM</h3>
+        <ul>
+          <li><b><code>ScenarioData.cs</code> + <code>OrderData.cs</code>:</b> <i>ScriptableObject</i> con las 36 órdenes exactas (US$ 951M) y umbrales de seguridad.</li>
+          <li><b><code>GameManager.cs</code>:</b> Singleton del contrato común (<code>RegisterEvidence</code>, <code>ApplyDefense</code>, <code>EndScenario</code>).</li>
+          <li><b><code>RuleEngine.cs</code> + <code>TypoDetector.cs</code>:</b> motor puro en C# que evalúa las 36 órdenes y calcula la distancia de Levenshtein.</li>
+          <li><b><code>OrderTarget.cs</code> + <code>OrderCard.cs</code> + <code>Interactive3DCard.cs</code>:</b> anclaje AR, diorama 3D y detección de toques por raycast.</li>
+          <li><b><code>UIManager.cs</code> + <code>InventoryUI.cs</code> + <code>ScanHUD.cs</code>:</b> Menú SOC, retícula, inventario 36 órdenes, Modo Simulador 3D y Reporte Final.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: CÓDIGO 1 - AR TARGET ==================== -->
+  <section class="slide">
+    <span class="kicker k-cyan">● 5. CÓDIGO PRINCIPAL (1 DE 3) — RECONOCIMIENTO AR</span>
+    <h2>Detección del marcador con Vuforia (<code>OrderTarget.cs</code>)</h2>
+    <p class="lead">
+      Cuando la cámara enfoca una orden impresa (<code>ORD-01</code> a <code>ORD-08</code>), Vuforia dispara <code>HandleTargetFound()</code>, registra la evidencia en el sistema y despliega el diorama 3D con efecto láser y sonido.
+    </p>
+    <div class="grid-2" style="align-items:start;">
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>Assets/Ordenes36/Scripts/AR/OrderTarget.cs</span>
+          <div class="dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+        </div>
+<pre><span class="cm">// Se ejecuta automáticamente cuando Vuforia detecta un marcador impreso</span>
+<span class="kw">public void</span> <span class="fn">HandleTargetFound</span>()
+{
+    <span class="cm">// 1. Registra la orden escaneada como evidencia y la marca activa</span>
+    <span class="kw">if</span> (<span class="ty">GameManager</span>.I != <span class="kw">null</span>)
+    {
+        <span class="ty">GameManager</span>.I.<span class="fn">RegisterEvidence</span>(orderId);
+        <span class="ty">GameManager</span>.I.<span class="fn">SetActiveOrder</span>(orderId);
+    }
+
+    <span class="cm">// 2. Reproduce el sonido de bloqueo/escaneo SOC</span>
+    <span class="kw">if</span> (!_isVisible)
+        <span class="ty">AudioManager</span>.I?.<span class="fn">PlayScanLock</span>();
+
+    <span class="cm">// 3. Muestra la ficha y el diorama 3D con animación láser</span>
+    _isVisible = <span class="kw">true</span>;
+    <span class="kw">if</span> (ficha != <span class="kw">null</span>)
+        ficha.<span class="fn">Show</span>(playLaserScan: <span class="kw">true</span>);
+}</pre>
+      </div>
+      <div class="card cyan">
+        <h3>💡 ¿Cómo explicarlo fácil en exposición?</h3>
+        <ul>
+          <li>Cada hoja impresa tiene un ID único (<code>ORD-01</code> hasta <code>ORD-08</code>).</li>
+          <li><b>Vuforia</b> avisa a nuestro script en cuanto reconoce el patrón visual de la hoja.</li>
+          <li>En 3 pasos simples: <b>(1)</b> guarda la evidencia en el <code>GameManager</code>, <b>(2)</b> reproduce el sonido de escaneo y <b>(3)</b> despliega las tarjetas y modelos 3D flotando sobre el papel.</li>
+          <li>Además, incluye un tiempo de gracia de <code>0.85s</code> y el botón <b>Fijar AR</b> para que el holograma no desaparezca si tiembla la mano.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: CÓDIGO 2 - RULE ENGINE ==================== -->
+  <section class="slide">
+    <span class="kicker k-green">● 6. CÓDIGO PRINCIPAL (2 DE 3) — DEFENSA DE CIBERSEGURIDAD</span>
+    <h2>Motor de Reglas Pre-Transmisión (<code>RuleEngine.cs</code>)</h2>
+    <p class="lead">
+      En <b>Modo Defensa</b>, antes de que una orden salga hacia la red SWIFT, <code>EvaluateOrder()</code> aplica los 3 controles técnicos. Si alguna regla se incumple, la orden queda <b>RETENIDA</b> dentro de Banco Andino.
+    </p>
+    <div class="grid-2" style="align-items:start;">
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>Assets/Ordenes36/Scripts/Core/RuleEngine.cs</span>
+          <div class="dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+        </div>
+<pre><span class="kw">if</span> (mode == <span class="ty">SimMode</span>.Defensa && activeDefenses.Count > <span class="nu">0</span>)
+{
+    <span class="kw">var</span> motivos = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="kw">string</span>&gt;();
+
+    <span class="cm">// Control 1: Tope de US$ 5M y horario laboral (08:00 a 18:00 h)</span>
+    <span class="kw">if</span> (hasLimites && (o.montoUSD > <span class="nu">5000000</span> || o.hora24 &lt; <span class="nu">8</span> || o.hora24 >= <span class="nu">18</span>))
+        motivos.<span class="fn">Add</span>(<span class="st">"Excede límite automático (US$ 5M) o fuera de horario"</span>);
+
+    <span class="cm">// Control 2: Doble Aprobación Mancomunada (Maker-Checker / 4 ojos)</span>
+    <span class="kw">if</span> (hasFirma && !o.tieneDobleFirma)
+        motivos.<span class="fn">Add</span>(<span class="st">"Falta Autorizador 2 con token MFA"</span>);
+
+    <span class="cm">// Control 3: Lista Blanca KYC/AML y Validador Léxico</span>
+    <span class="kw">if</span> (hasLista && (o.tieneTypo || !o.beneficiarioEnListaBlanca))
+        motivos.<span class="fn">Add</span>(<span class="st">"Beneficiario no autorizado o anomalía léxica"</span>);
+
+    <span class="kw">if</span> (motivos.Count > <span class="nu">0</span>)
+        <span class="kw">return</span> <span class="ty">OrderStatus</span>.Retenida; <span class="cm">// ¡Transferencia frenada!</span>
+}</pre>
+      </div>
+      <div class="card green">
+        <h3>🛡️ ¿Qué logra este bloque de código?</h3>
+        <ul>
+          <li>Traduce directamente las <b>contramedidas reales de ciberseguridad bancaria</b> a reglas verificables en tiempo real.</li>
+          <li>Al activar cualquiera de los controles en las tarjetas 3D derechas, <code>EvaluateBatch()</code> recalcula las <b>36 órdenes al instante</b>.</li>
+          <li>La interfaz cambia a color <b>verde neón</b>, aparece el <b>escudo 3D</b> que rebota el paquete <code>MT103</code> y el monto robado cae de <b>US$ 81M</b> a <b>US$ 0</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: CÓDIGO 3 - TYPO DETECTOR ==================== -->
+  <section class="slide">
+    <span class="kicker k-amber">● 7. CÓDIGO PRINCIPAL (3 DE 3) — ANÁLISIS FORENSE</span>
+    <h2>Detector de Typo «Fandation» (<code>TypoDetector.cs</code>)</h2>
+    <p class="lead">
+      En la vida real, <b>US$ 20 millones</b> se salvaron porque un analista notó la palabra mal escrita <i>«SHALIKA FANDATION»</i>. Nuestro simulador automatiza esa detección usando la <b>Distancia de Levenshtein</b>.
+    </p>
+    <div class="grid-2" style="align-items:start;">
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>Assets/Ordenes36/Scripts/Core/TypoDetector.cs</span>
+          <div class="dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+        </div>
+<pre><span class="cm">// Mide cuántos cambios de letra hay entre dos nombres (a y b)</span>
+<span class="kw">public static int</span> <span class="fn">ComputeLevenshtein</span>(<span class="kw">string</span> a, <span class="kw">string</span> b)
+{
+    <span class="kw">int</span>[,] dp = <span class="kw">new int</span>[a.Length + <span class="nu">1</span>, b.Length + <span class="nu">1</span>];
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt;= a.Length; i++) dp[i, <span class="nu">0</span>] = i;
+    <span class="kw">for</span> (<span class="kw">int</span> j = <span class="nu">0</span>; j &lt;= b.Length; j++) dp[<span class="nu">0</span>, j] = j;
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= a.Length; i++)
+      <span class="kw">for</span> (<span class="kw">int</span> j = <span class="nu">1</span>; j &lt;= b.Length; j++)
+      {
+          <span class="kw">int</span> costo = (a[i - <span class="nu">1</span>] == b[j - <span class="nu">1</span>]) ? <span class="nu">0</span> : <span class="nu">1</span>;
+          dp[i, j] = <span class="ty">Math</span>.<span class="fn">Min</span>(<span class="ty">Math</span>.<span class="fn">Min</span>(
+              dp[i - <span class="nu">1</span>, j] + <span class="nu">1</span>,        <span class="cm">// eliminar</span>
+              dp[i, j - <span class="nu">1</span>] + <span class="nu">1</span>),       <span class="cm">// insertar</span>
+              dp[i - <span class="nu">1</span>, j - <span class="nu">1</span>] + costo); <span class="cm">// sustituir</span>
+      }
+    <span class="kw">return</span> dp[a.Length, b.Length];
+}</pre>
+      </div>
+      <div class="card amber">
+        <h3>🔎 Ejemplo en vivo sobre la Orden 05 (<code>ORD-05</code>)</h3>
+        <p style="margin-top:6px;">Entrada sospechosa en campo <code>:59:</code>:</p>
+        <p style="font-family:monospace; font-size:17px; margin:8px 0; color:#fff;">
+          SHALIKA F<span style="color:var(--red); text-decoration:underline; font-weight:800;">A</span>NDATION
+        </p>
+        <p>Nombre oficial en Lista Blanca KYC:</p>
+        <p style="font-family:monospace; font-size:17px; margin:8px 0; color:var(--emerald);">
+          SHALIKA F<span style="font-weight:800;">OU</span>NDATION
+        </p>
+        <ul>
+          <li><b>Distancia calculada:</b> <code>2</code> (sustituir <code>A→O</code> e insertar <code>U</code>).</li>
+          <li>Como <code>0 &lt; distancia &lt;= 3</code>, el sistema dispara alerta de <b>typo cercano</b> y retiene automáticamente los <b>US$ 20 millones</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: ATAQUE VS DEFENSA ==================== -->
+  <section class="slide">
+    <span class="kicker k-green">● 8. RESULTADOS DEL SIMULADOR</span>
+    <h2>Impacto Visual: Modo Ataque vs. Modo Defensa</h2>
+    <p class="lead">
+      La matriz 6×6 en nuestra tarjeta 3D inferior refleja en tiempo real el destino de las <b>36 órdenes (US$ 951 millones)</b> antes y después de aplicar los controles técnicos.
+    </p>
+    <div class="grid-2">
+      <div class="card red">
+        <h3>🔴 MODO ATAQUE (Hechos Reales 2016)</h3>
+        <p>Sin controles pre-transmisión en Banco Andino:</p>
+        <div class="matrix-box" id="matrixAttack"></div>
+        <ul style="margin-top:12px;">
+          <li><b class="c-red">4 Pagadas (US$ 81M robados)</b> en Banco Pacífico Insular.</li>
+          <li><b class="c-amber">1 Detenida (US$ 20M)</b> por el typo «Fandation».</li>
+          <li><b class="c-cyan">30 Bloqueadas</b> por filtro de sanciones («JUPITER») y <b>1 No reenviada</b>.</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <h3>🟢 MODO DEFENSA (Controles ANDES-SIM Activos)</h3>
+        <p>Con Regla de Límites + Doble Firma + Lista Blanca KYC:</p>
+        <div class="matrix-box" id="matrixDefense"></div>
+        <ul style="margin-top:12px;">
+          <li><b class="c-green">36 de 36 órdenes RETENIDAS</b> antes de salir a la red SWIFT.</li>
+          <li><b class="c-green">US$ 0 robados</b> — 100% de las reservas protegidas (<b>US$ 951M</b>).</li>
+          <li>El paquete 3D <code>MT103</code> rebota físicamente contra el <b>Escudo SWIFT</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: PRUEBAS Y DESPLIEGUE ==================== -->
+  <section class="slide">
+    <span class="kicker k-cyan">● 9. VERIFICACIÓN Y EJECUCIÓN</span>
+    <h2>Pruebas Automáticas y Modos de Uso</h2>
+    <p class="lead">
+      Validamos la lógica del simulador mediante pruebas unitarias automatizadas en Unity Test Framework (<code>Ordenes36Tests.cs</code>) y preparamos dos modalidades de ejecución para facilitar la demostración.
+    </p>
+    <div class="grid-2">
+      <div class="card green">
+        <h3>✅ 4/4 Pruebas Unitarias Aprobadas (NUnit)</h3>
+        <table>
+          <thead><tr><th>Prueba Automatizada</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><code>ScenarioData_HasExact36OrdersAnd951MillionUSD</code></td><td class="c-green"><b>PASSED ✓</b></td></tr>
+            <tr><td><code>RuleEngine_DefenseRetainsAll36OrdersWithZeroStolen</code></td><td class="c-green"><b>PASSED ✓</b></td></tr>
+            <tr><td><code>TypoDetector_DetectsShalikaFandationWithDistance2</code></td><td class="c-green"><b>PASSED ✓</b></td></tr>
+            <tr><td><code>EthicsCheck_NoRealBankNamesInOrders</code></td><td class="c-green"><b>PASSED ✓</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card cyan">
+        <h3>📱 ¿Cómo se prueba en vivo?</h3>
+        <ul>
+          <li><b>1. En Celular Android (APK + AR Real):</b>
+            Se instala el APK generado desde Unity y se enfoca el PDF impreso <code>ANDES_SIM_Marcadores_ORD01_08.pdf</code> con los 8 marcadores físicos.</li>
+          <li><b>2. En PC / Unity Editor (Simulador 3D sin cámara):</b>
+            Desde el Menú Principal, el botón <b>«Simulador 3D»</b> fija el diorama holográfico frente a la cámara para auditar las 36 órdenes con el mouse o proyector.</li>
+          <li><b>3. Reporte Final:</b> Al terminar, resume el monto protegido, aciertos de clasificación y revela la pista del cómplice interno.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 11: CONCLUSIONES Y CIERRE ==================== -->
+  <section class="slide">
+    <span class="kicker k-green">● 10. CONCLUSIONES — GRUPO 4</span>
+    <h2>Lecciones de Ciberseguridad y Valor de la AR</h2>
+    <p class="lead">
+      Convertir un incidente financiero complejo en una experiencia táctil de Realidad Aumentada permite comprender en minutos por qué falló la seguridad y cómo se corrige técnicamente.
+    </p>
+    <div class="grid-3">
+      <div class="card cyan">
+        <h3>1. Defensa en Profundidad</h3>
+        <p>Nunca se debe depender de un solo control (ni de la suerte de un error ortográfico). La combinación de <b>límites, horario, 4 ojos y KYC</b> neutraliza el ataque en origen.</p>
+      </div>
+      <div class="card amber">
+        <h3>2. Aprendizaje Visual en AR</h3>
+        <p>Ver el paquete <code>MT103</code> viajar, la impresora <code>gp.ocx</code> fallar y el escudo verde frenar las 36 órdenes facilita la comprensión técnica frente a diapositivas estáticas.</p>
+      </div>
+      <div class="card green">
+        <h3>3. Código Limpio y Reproducible</h3>
+        <p>Todo el escenario se reconstruye con un clic (<code>ANDES-SIM › 1</code>), cumple el contrato común del curso y está versionado en GitHub con pruebas automatizadas.</p>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:22px; text-align:center; font-size:16px;">
+      <b>¡Muchas gracias por su atención!</b> · <b>Grupo 4 — Escenario 4 «Las 36 Órdenes» (AR)</b><br/>
+      <span style="color:var(--cyan); font-size:13.5px;">Repositorio GitHub: github.com/GabrielHuanuco/ANDES-SIM-Grupo4-Las36Ordenes</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- Barra de progreso y controles inferiores -->
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<footer class="bottombar">
+  <div style="font-size:13px; color:var(--muted);">
+    Diapositiva <b id="slideNum" style="color:#fff;">1</b> / <span id="slideTotal">11</span>
+    &nbsp;·&nbsp; Usa teclas <code>←</code> <code>→</code> o <code>Espacio</code>
+  </div>
+  <div class="slide-dots" id="slideDots"></div>
+  <div class="nav-controls">
+    <button class="nav-btn" onclick="prevSlide()">← Anterior</button>
+    <button class="nav-btn primary" onclick="nextSlide()">Siguiente →</button>
+  </div>
+</footer>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsEl = document.getElementById('slideDots');
+  const numEl = document.getElementById('slideNum');
+  const totalEl = document.getElementById('slideTotal');
+  const progressFill = document.getElementById('progressFill');
+  let current = 0;
+
+  totalEl.textContent = slides.length;
+
+  // Generar puntos indicadores
+  slides.forEach((_, idx) => {
+    const dot = document.createElement('div');
+    dot.className = 'sdot' + (idx === 0 ? ' active' : '');
+    dot.title = `Ir a diapositiva ${idx + 1}`;
+    dot.onclick = () => goTo(idx);
+    dotsEl.appendChild(dot);
+  });
+
+  // Poblar matrices visuales 6x6 en Slide 9
+  const mAtk = document.getElementById('matrixAttack');
+  const mDef = document.getElementById('matrixDefense');
+  for (let i = 1; i <= 36; i++) {
+    const c1 = document.createElement('div');
+    let cls = 'blue';
+    if (i <= 4) cls = 'red';
+    else if (i === 5) cls = 'amber';
+    else if (i === 6) cls = 'grey';
+    c1.className = 'cell ' + cls;
+    c1.textContent = String(i).padStart(2, '0');
+    mAtk.appendChild(c1);
+
+    const c2 = document.createElement('div');
+    c2.className = 'cell green';
+    c2.textContent = String(i).padStart(2, '0');
+    mDef.appendChild(c2);
+  }
+
+  function goTo(index) {
+    if (index < 0) index = 0;
+    if (index >= slides.length) index = slides.length - 1;
+    current = index;
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev');
+      if (i === current) s.classList.add('active');
+      else if (i < current) s.classList.add('prev');
+    });
+    Array.from(dotsEl.children).forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+    numEl.textContent = current + 1;
+    progressFill.style.width = ((current + 1) / slides.length * 100) + '%';
+  }
+
+  function nextSlide() { goTo(current + 1); }
+  function prevSlide() { goTo(current - 1); }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      prevSlide();
+    } else if (e.key === 'f' || e.key === 'F') {
+      toggleFullscreen();
+    } else if (e.key === 'Home') {
+      goTo(0);
+    } else if (e.key === 'End') {
+      goTo(slides.length - 1);
+    }
+  });
+</script>
+</body>
+</html>
